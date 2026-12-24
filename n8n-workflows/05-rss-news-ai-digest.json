@@ -1,0 +1,37 @@
+{
+  "name": "05 - Scheduled RSS, Atom & Blog News AI Digest (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-5",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~rss-atom-blog-news-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"feeds\": [\"https://blog.apify.com/rss/\", \"https://github.blog/feed/\"],\n  \"keywords\": [\"AI\", \"Agent\"],\n  \"maxAgeHours\": 48,\n  \"fetchFullArticle\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "http-5",
+      "name": "Fetch RSS & Clean Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Fetch RSS & Clean Markdown", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

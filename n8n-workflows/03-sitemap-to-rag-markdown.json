@@ -1,0 +1,37 @@
+{
+  "name": "03 - Fast Sitemap & Website to RAG Markdown (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-3",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~ai-markdown-sitemap-crawler/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://docs.apify.com/academy/web-scraping-for-beginners\"],\n  \"crawlMode\": \"sitemap_or_links\",\n  \"maxPages\": 20,\n  \"maxCharsPerPage\": 25000\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "http-3",
+      "name": "Extract RAG Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Extract RAG Markdown", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

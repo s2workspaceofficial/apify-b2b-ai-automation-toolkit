@@ -1,0 +1,37 @@
+{
+  "name": "01 - B2B Domain Contact, DMARC & Sales Hook Enricher (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~free-website-email-dmarc-tech-stack-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"https://apify.com\", \"https://stripe.com\"],\n  \"maxPagesPerDomain\": 4,\n  \"checkSubpages\": true,\n  \"checkDnsAndSsl\": true,\n  \"checkAiReadiness\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "http-1",
+      "name": "Enrich B2B Domains",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Enrich B2B Domains", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

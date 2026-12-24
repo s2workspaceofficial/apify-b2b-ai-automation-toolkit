@@ -1,0 +1,37 @@
+{
+  "name": "04 - Bulk Email Hygiene, Disposable & MX Verifier (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-4",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~email-hygiene-mx-verifier/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"emails\": [\"alex@apify.com\", \"john@gmial.com\", \"temp123@mailinator.com\"],\n  \"checkDns\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "http-4",
+      "name": "Verify Emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Verify Emails", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
