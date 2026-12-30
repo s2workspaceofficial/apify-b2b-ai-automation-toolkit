@@ -9,13 +9,13 @@
 ## Option A: Natural, Non-AI Discord Message (Paste When Reopened or as Early Feelers)
 
 ```text
-hey team, saw the pause notice until Q1 2027. when the next Call for Papers opens, I'd love to pitch a Node.js walkthrough on skipping Playwright for lightweight B2B/monitoring Actors so runs stay under $0.001 compute.
+Hey team, saw the pause note until Q1 2027, so just dropping an early idea for when the next Call for Papers opens.
 
-I recently shipped a few browserless Actors on Node 22 (native fetch, node:dns/promises, node:tls, cheerio) and hit a bunch of real issues moving from local runs to Apify Cloud: Cloud AJV rejecting null fields in dataset_schema.json, format=json breaking output_schema.json in Console, and preventing concurrent PPE workers from charging past eventChargeLimitReached.
+I'd like to write a step-by-step Node 22 walkthrough on skipping Playwright for lightweight B2B Actors using native `fetch`, `node:dns/promises`, `node:tls`, and `cheerio` so runs stay around $0.001 compute. It covers the real issues I hit moving from local runs to Apify Cloud: strict AJV rejecting `null` values in `dataset_schema.json`, `format=json` breaking `output_schema.json` views, and stopping parallel PPE workers cleanly on `eventChargeLimitReached`.
 
-writing sample (my recent Dev.to tutorial): https://dev.to/sammy254/how-to-build-a-zero-proxy-b2b-lead-enrichment-pipeline-in-n8n-dmarc-tech-stack-verified-emails-30n7
+Recent Dev.to article as a writing sample: https://dev.to/sammy254/how-to-build-a-zero-proxy-b2b-lead-enrichment-pipeline-in-n8n-dmarc-tech-stack-verified-emails-30n7
 
-happy to wait for the January CFP topic list and adapt the angle to whatever themes you open.
+Happy to wait for the January topic list and adjust the angle to match.
 ```
 
 ---
