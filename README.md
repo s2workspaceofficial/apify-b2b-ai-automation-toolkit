@@ -25,6 +25,11 @@ Import any `.json` file from [`n8n-workflows/`](./n8n-workflows/) into **n8n →
 3. [`03-sitemap-to-rag-markdown.json`](./n8n-workflows/03-sitemap-to-rag-markdown.json) — Crawl docs/sitemaps to clean Markdown + `contentHash` without Chromium overhead.
 4. [`04-email-hygiene-verifier.json`](./n8n-workflows/04-email-hygiene-verifier.json) — Verify emails for syntax typos, disposable domains, role accounts & live MX records.
 5. [`05-rss-news-ai-digest.json`](./n8n-workflows/05-rss-news-ai-digest.json) — Monitor RSS/Atom/blogs on schedule with keyword filtering and full Markdown.
+6. [`06-chained-hiring-to-enriched-leads.json`](./n8n-workflows/06-chained-hiring-to-enriched-leads.json) — Full 3-stage outbound pipeline (ATS Hiring Signals → Domain Enricher → Email Hygiene Verifier).
+
+## Ready-to-Publish Articles & Showcase
+* [`articles/01-devto-n8n-b2b-enrichment-guide.md`](./articles/01-devto-n8n-b2b-enrichment-guide.md)
+* [`articles/02-write-for-apify-pitch-and-outline.md`](./articles/02-write-for-apify-pitch-and-outline.md)
 
 ---
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 B2B & AI Automation Toolkit — Fast, Proxy-Free Apify Actors & n8n Workflows</title>
+  <meta name="description" content="5 browserless, proxy-free Apify Actors and 6 importable n8n workflows for B2B domain enrichment, ATS hiring signals, RAG Markdown, email hygiene & RSS monitoring." />
+  <style>
+    :root { --bg: #0b0f19; --card: #121826; --border: #232d42; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
+    p.lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h2 { font-size: 1.1rem; margin: 0 0 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin: 0 0 16px; }
+    .meta { font-size: 0.82rem; color: var(--green); font-family: monospace; margin-bottom: 12px; }
+    a.btn { display: inline-block; padding: 9px 14px; border-radius: 8px; background: var(--accent); color: #06121e; font-weight: 600; text-decoration: none; font-size: 0.88rem; }
+    a.btn.sec { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 8px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    ul { padding-left: 20px; color: var(--muted); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>S2 B2B & AI Automation Toolkit</h1>
+    <p class="lead">Five lightweight, <strong>browserless &amp; proxy-free</strong> Apify Actors plus ready-to-import <strong>n8n</strong> workflows built for Clay, Make, cold-email outbound, RAG pipelines, and MCP AI agents.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="meta">$0.003 / domain · HTTP + DNS + TLS</div>
+          <h2>1. B2B Domain Contact, DMARC &amp; Tech Enricher</h2>
+          <p>Extract verified emails, phones, socials, MX/SPF/DMARC, SSL expiry, tech &amp; ad pixels, <code>llms.txt</code>, and ready-to-pitch <code>salesHooks</code>.</p>
+        </div>
+        <div><a class="btn" href="https://apify.com/s2.workspace.official/free-website-email-dmarc-tech-stack-scraper" target="_blank" rel="noopener">Run on Apify</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">From $1.40 / 1,000 jobs · Public JSON APIs</div>
+          <h2>2. ATS Jobs &amp; Hiring Signal Scraper</h2>
+          <p>Pull live jobs &amp; company domains from Greenhouse, Lever, Ashby &amp; SmartRecruiters with keyword, remote &amp; salary filters.</p>
+        </div>
+        <div><a class="btn" href="https://apify.com/s2.workspace.official/ats-hiring-signal-scraper" target="_blank" rel="noopener">Run on Apify</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">From $0.70 / 1,000 pages · No Browser</div>
+          <h2>3. Fast AI Markdown &amp; Sitemap Crawler</h2>
+          <p>Convert docs, blogs &amp; sitemaps into clean LLM Markdown, JSON-LD, links &amp; SHA-256 content hashes in milliseconds.</p>
+        </div>
+        <div><a class="btn" href="https://apify.com/s2.workspace.official/ai-markdown-sitemap-crawler" target="_blank" rel="noopener">Run on Apify</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">From $0.70 / 1,000 emails · Cached DNS</div>
+          <h2>4. Bulk Email Hygiene &amp; MX Verifier</h2>
+          <p>Catch syntax typos, disposable domains, role accounts &amp; free providers with live MX/SPF/DMARC scoring (0–100).</p>
+        </div>
+        <div><a class="btn" href="https://apify.com/s2.workspace.official/email-hygiene-mx-verifier" target="_blank" rel="noopener">Run on Apify</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">From $1.40 / 1,000 articles · Scheduled</div>
+          <h2>5. RSS, Atom &amp; Blog News Monitor</h2>
+          <p>Auto-discover feeds, filter by keywords &amp; <code>maxAgeHours</code>/<code>publishedAfter</code>, and output clean full-article Markdown.</p>
+        </div>
+        <div><a class="btn" href="https://apify.com/s2.workspace.official/rss-atom-blog-news-scraper" target="_blank" rel="noopener">Run on Apify</a></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Ready-to-Import n8n Workflows &amp; MCP</h2>
+      <ul>
+        <li><a href="https://github.com/s2workspaceofficial/apify-b2b-ai-automation-toolkit/tree/main/n8n-workflows" target="_blank" rel="noopener">Download all 6 n8n workflow JSON templates on GitHub</a> (including the 3-stage chained ATS → Enricher → Email Verifier pipeline).</li>
+        <li>All 5 Actors work natively with Claude, ChatGPT &amp; Cursor via Apify's MCP Server (<code>https://mcp.apify.com</code>).</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

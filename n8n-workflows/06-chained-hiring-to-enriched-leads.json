@@ -1,0 +1,99 @@
+{
+  "name": "06 - Chained B2B Pipeline: Hiring Signals -> Domain Enricher -> Email Verifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-6",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~ats-hiring-signal-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\"https://boards.greenhouse.io/stripe\", \"https://jobs.ashbyhq.com/linear\"],\n  \"keywords\": [\"Engineer\", \"AI\"],\n  \"maxJobsPerCompany\": 10\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "ats-6",
+      "name": "1. Pull ATS Hiring Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const domains = [...new Set($input.all().map(i => i.json.companyDomain).filter(Boolean))];\nreturn [{ json: { domains } }];"
+      },
+      "id": "code-6",
+      "name": "Extract Unique Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~free-website-email-dmarc-tech-stack-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxPagesPerDomain: 4, checkDnsAndSsl: true }) }}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "enrich-6",
+      "name": "2. Enrich Domains & Sales Hooks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const emails = [...new Set($input.all().flatMap(i => i.json.emails || []))];\nreturn [{ json: { emails } }];"
+      },
+      "id": "code-emails-6",
+      "name": "Flatten Extracted Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1140, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/s2.workspace.official~email-hygiene-mx-verifier/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "YOUR_APIFY_API_TOKEN" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, checkDns: true }) }}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "verify-6",
+      "name": "3. Verify Email Hygiene & MX",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1380, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "1. Pull ATS Hiring Signals", "type": "main", "index": 0 }]] },
+    "1. Pull ATS Hiring Signals": { "main": [[{ "node": "Extract Unique Domains", "type": "main", "index": 0 }]] },
+    "Extract Unique Domains": { "main": [[{ "node": "2. Enrich Domains & Sales Hooks", "type": "main", "index": 0 }]] },
+    "2. Enrich Domains & Sales Hooks": { "main": [[{ "node": "Flatten Extracted Emails", "type": "main", "index": 0 }]] },
+    "Flatten Extracted Emails": { "main": [[{ "node": "3. Verify Email Hygiene & MX", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
