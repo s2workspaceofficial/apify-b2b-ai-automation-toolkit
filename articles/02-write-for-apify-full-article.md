@@ -27,7 +27,7 @@ Browserless Actors are not a universal replacement for Crawlee's PlaywrightCrawl
 
 Testing this on an ATS job board scraper showed how big the gap can be. Querying public JSON endpoints across three company job boards extracted 75 job records in 4 seconds on Apify Cloud at `$0.001` platform compute usage. A Playwright loop doing the same work takes much more memory and time per page.
 
-[Screenshot placeholder: Apify Console run summary showing 75 dataset results in 3 to 4 seconds at $0.001 usage — descriptive filename: `apify-console-ats-run-summary.png`, alt text: "Apify Console run details showing 75 extracted jobs completed in 4 seconds for $0.001 compute usage"]
+[Screenshot placeholder: Apify Console run summary showing 75 dataset results in 3 to 4 seconds at $0.001 usage. Descriptive filename: `apify-console-ats-run-summary.png`, alt text: "Apify Console run details showing 75 extracted jobs completed in 4 seconds for $0.001 compute usage"]
 
 ---
 
@@ -271,7 +271,7 @@ Two details matter here:
 1. Checking `stopRequested` both in the `while` condition and right after `await enrichDomain(...)` prevents in-flight workers from charging or pushing extra results after another worker hits `chargeResult?.eventChargeLimitReached`.
 2. Calling `await Actor.fail(...)` inside `catch` instead of `await Actor.exit()` inside `finally` ensures failed builds actually mark the Apify run as `FAILED` so monitoring alerts work properly.
 
-[Screenshot placeholder: Apify Console dataset output table showing enriched domain fields and clean overview columns — descriptive filename: `apify-console-dataset-overview.png`, alt text: "Apify Console dataset overview tab showing extracted company domain, email, DMARC, and tech stack columns"]
+[Screenshot placeholder: Apify Console dataset output table showing enriched domain fields and clean overview columns. Descriptive filename: `apify-console-dataset-overview.png`, alt text: "Apify Console dataset overview tab showing extracted company domain, email, DMARC, and tech stack columns"]
 
 ---
 
@@ -304,7 +304,7 @@ On Apify Cloud, the platform validates every pushed item against `.actor/dataset
 }
 ```
 
-[Screenshot placeholder: Apify Cloud run log showing HTTP 400 schema-validation-error on DatasetClient.pushItems before fixing nullable fields — descriptive filename: `apify-cloud-schema-validation-error.png`, alt text: "Apify run log displaying HTTP 400 schema-validation-error from DatasetClient.pushItems"]
+[Screenshot placeholder: Apify Cloud run log showing HTTP 400 schema-validation-error on DatasetClient.pushItems before fixing nullable fields. Descriptive filename: `apify-cloud-schema-validation-error.png`, alt text: "Apify run log displaying HTTP 400 schema-validation-error from DatasetClient.pushItems"]
 
 ### 2. Adding `format=json` in `output_schema.json` breaks Console tabs
 
@@ -350,7 +350,7 @@ const PHONE_RE = /(?:\+\d{1,3}[\s.-]?\(?\d{1,5}\)?[\s.-]?\d{2,5}[\s.-]?\d{2,5}(?
 
 During local runs where `.actor/pay_per_event.json` was not active on the platform side, calling `Actor.charge()` printed `WARN Ignored attempt to charge for an event - the Actor does not use the pay-per-event pricing`. That is harmless locally, and confirms the SDK call is wired correctly, but you should always verify one real run on Apify Console after switching pricing mode to `PAY_PER_EVENT` to confirm `chargeResult` behaves as expected.
 
-[Screenshot placeholder: Apify Console Runs list showing clean $0.001 compute runs across builds — descriptive filename: `apify-console-runs-list-cost.png`, alt text: "Apify Console runs history table comparing failed schema run 0.0.1 against passing 0.0.2 and 0.0.3 builds"]
+[Screenshot placeholder: Apify Console Runs list showing clean $0.001 compute runs across builds. Descriptive filename: `apify-console-runs-list-cost.png`, alt text: "Apify Console runs history table comparing failed schema run 0.0.1 against passing 0.0.2 and 0.0.3 builds"]
 
 ---
 
